@@ -2,12 +2,16 @@
 
 A daily puzzle game for the Riftbound trading card game. Each day shows one board with both hands face up, and you have five attempts to find the line that wins this turn.
 
+**[Play today's puzzle](https://anthonymtru.github.io/daily-lethal/app/index.html)** or [see what it's about](https://anthonymtru.github.io/daily-lethal/)
+
+![The game board, with the opponent answering from a hidden card](docs/chain.jpg)
+
 - 132 daily puzzles and 9 practice puzzles, using cards from every released main set
 - The opponent can answer with hidden cards, and with cards in hand if they kept Energy ready
 - Showdowns and the chain resolve step by step, with an arrow to whatever each card chose
 - Hints, an archive, streaks and shareable results, all saved in the browser only
 
-## Run it
+## Run it yourself
 
 There is nothing to install or build. On Windows, start the small local server from this folder:
 
@@ -27,6 +31,7 @@ Then open <http://localhost:8123/app/index.html>. Any other static file server w
 | `app/cards.js`, `app/cards2.js` | Card, legend and battlefield data, and the ban list |
 | `app/puzzles.js` | The puzzles, one per line, with the format explained at the top |
 | `app/images.js`, `app/img/`, `app/pack/` | Card pictures. `pack/` holds the ones puzzles use, bundled six to a file |
+| `index.html`, `docs/` | The web page that introduces the game, and its screenshots |
 | `dev/` | The local server, tests and puzzle generator |
 
 If you replace a picture in `app/img/`, replace its line in `app/pack/` as well: the bundled copy is the one shown.

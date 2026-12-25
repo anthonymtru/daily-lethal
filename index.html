@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily lethal: a daily Riftbound puzzle</title>
+<meta name="description" content="A daily puzzle for the Riftbound trading card game. Both hands are face up and you can win this turn. Find the line.">
+<meta property="og:title" content="Daily lethal">
+<meta property="og:description" content="Both hands are face up and you can win this turn. Find the line.">
+<meta property="og:image" content="https://anthonymtru.github.io/daily-lethal/docs/chain.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Marcellus&display=swap">
+<style>
+:root{--deep:#0b1729;--navy:#13243f;--mat:#1a3054;--ink:#f3ead7;--dim:#a9bcd6;--gold:#c8aa6e;--line:#6f93c266;--red:#e5484d;--green:#33b768;--fh:"Marcellus","Palatino Linotype",serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(var(--deep),#16294a 60rem,#101f39);color:var(--ink);font:400 17px/1.55 "Figtree","Segoe UI",system-ui,sans-serif;font-synthesis:none}
+.in{max-width:1120px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,68px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:22px;margin-bottom:6px}
+a{color:#ecd7a2;text-underline-offset:3px}
+:focus-visible{outline:3px solid #7fd6f5;outline-offset:3px}
+header .in{display:flex;justify-content:space-between;align-items:center;padding-block:18px;font-size:16px}
+header b{font:400 23px var(--fh)}
+.hero{display:grid;gap:18px;justify-items:center;text-align:center;padding-block:44px 0}
+.hero p{max-width:34em;font-size:19px;color:var(--dim);text-wrap:balance}
+.play{display:inline-block;font:400 23px/1 var(--fh);background:linear-gradient(#f2dfaf,#c8a45c);color:#1b1204;text-decoration:none;border:1px solid #f6e8c3;box-shadow:inset 0 0 0 4px #7a5a1f8c;padding:19px 40px}
+.play:hover{background:linear-gradient(#fbebc2,#d5b26a)}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--gold);box-shadow:0 0 0 4px #020b15,0 0 0 5px #c8aa6e80,0 24px 60px #000a}
+.hero .shot{margin-top:26px}
+section{padding-block:76px 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pair p{color:var(--dim);margin-top:12px}.pair h2+p{font-size:18px}
+.crop{aspect-ratio:275/566;max-width:320px;width:100%;margin:auto;background:url(docs/showdown.jpg) 100% 25.6%/465.45% auto}
+.phone{max-width:290px;margin:auto}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:26px}
+.rules div{border-top:3px solid var(--k,var(--gold));padding-top:14px}.rules p{color:var(--dim)}
+.code{background:#0b1729cc;border:1px solid var(--line);padding:32px}
+.code p{margin-top:12px;max-width:44em}
+pre{margin-top:14px;padding:14px 16px;background:#020b15;border:1px solid var(--line);overflow-x:auto;font:400 15px/1.5 Consolas,ui-monospace,monospace}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.94em;color:#ecd7a2;overflow-wrap:anywhere}pre code{font-size:1em;overflow-wrap:normal;color:var(--ink)}
+.wrap{overflow-x:auto;margin-top:22px}table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font-weight:500;color:var(--dim)}th,td{padding:10px 18px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap}
+footer{margin-top:84px;border-top:1px solid #e8bf6a80;background:var(--deep);color:var(--dim);font-size:15px}footer .in{padding-block:26px}
+@media(max-width:780px){
+  .pair{grid-template-columns:1fr;gap:34px}.rules{grid-template-columns:1fr}section{padding-top:60px}.hero{padding-top:26px}.code{padding:24px 18px}
+  .flip>:first-child{order:2}
+  table,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:0}td:first-child{white-space:normal;padding-top:14px;overflow-wrap:anywhere}td:last-child{padding-bottom:14px;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Daily lethal</b><a href="https://github.com/anthonymtru/daily-lethal">Code on GitHub</a></div></header>
+<main class="in">
+  <div class="hero">
+    <h1>You can win this turn.<br>Find the line.</h1>
+    <p>A new Riftbound puzzle every day. Both hands are face up, and you have five attempts to reach 8 points before the turn ends.</p>
+    <a class="play" href="app/index.html">Play today&rsquo;s puzzle</a>
+    <img class="shot" src="docs/chain.jpg" width="1280" height="800" alt="The game board. The opponent has answered with a hidden Sudden Storm, and an arrow points to the unit it chose.">
+  </div>
+
+  <section>
+    <h2>What you&rsquo;re up against</h2>
+    <div class="rules">
+      <div style="--k:var(--green)"><h3>One winning turn</h3><p>Move units, play cards and use your legend. Red battlefields are theirs, and they turn green once you conquer them.</p></div>
+      <div style="--k:var(--red)"><h3>An opponent who answers</h3><p>You can see their hidden cards, and they&rsquo;ll use them at the worst moment for you. Play around them, or keep an answer in hand.</p></div>
+      <div><h3>A tricky last point</h3><p>A conquer only gives your eighth point if you&rsquo;ve scored both battlefields this turn. Otherwise you just draw a card.</p></div>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>See a fight before you commit</h2>
+      <p>In a showdown, the sidebar adds up both sides and tells you what happens if it ends now. On the chain, it shows the card that resolves next and what it&rsquo;s aimed at.</p>
+      <p>You can undo freely until a showdown concludes or the opponent acts.</p>
+    </div>
+    <div class="shot crop" role="img" aria-label="The sidebar during a showdown: 3 Might against 2, and the words You conquer."></div>
+  </section>
+
+  <section class="pair flip">
+    <img class="shot phone" src="docs/phone.jpg" width="390" height="844" loading="lazy" alt="A solved puzzle on a phone.">
+    <div>
+      <h2>Play it anywhere</h2>
+      <p>It works on phones, tablets and computers, with nothing to install and no account. Your streak and results are saved in your own browser.</p>
+      <p>There are 132 daily puzzles and 9 practice ones, with cards from every released main set and none from the ban list. New here? The practice puzzles are under Past puzzles.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="code">
+      <h2>For developers</h2>
+      <p>It&rsquo;s plain HTML, CSS and JavaScript, with nothing to build. Download the code, then start the small local server from its folder on Windows:</p>
+      <pre tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -File dev/serve.ps1</code></pre>
+      <p>Then open <code>http://localhost:8123/app/index.html</code>. Any other static file server works too.</p>
+      <div class="wrap"><table>
+        <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+        <tbody>
+          <tr><td><code>app/engine.js</code></td><td>The rules, and the solver that proves a puzzle can be won</td></tr>
+          <tr><td><code>app/fx.js</code>, <code>fx2.js</code></td><td>What each card does</td></tr>
+          <tr><td><code>app/cards.js</code>, <code>cards2.js</code></td><td>Cards, legends, battlefields and the ban list</td></tr>
+          <tr><td><code>app/puzzles.js</code></td><td>The puzzles, one per line</td></tr>
+          <tr><td><code>app/app.js</code>, <code>style.css</code></td><td>The board, its controls and its look</td></tr>
+          <tr><td><code>dev/</code></td><td>The local server, tests and puzzle generator</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+<footer><div class="in">Daily lethal was created under Riot Games&rsquo; &ldquo;Legal Jibber Jabber&rdquo; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</div></footer>
+</body>
+</html>
