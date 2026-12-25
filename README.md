@@ -44,6 +44,7 @@ With the server running, open these pages:
 
 - <http://localhost:8123/dev/test.html> runs the rules tests and a batch of random games
 - <http://localhost:8123/dev/check.html> proves every puzzle has a forced win that needs no lucky draw or rune
+- `node dev/run.mjs test` runs these and the click tests without a screen (Node 22 and Chrome)
 
 Check any new puzzle there before adding it to the list.
 
