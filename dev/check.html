@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Puzzle check</title>
+<body style="font:14px/1.5 monospace;white-space:pre-wrap">Checking...</body>
+<script src="../app/cards.js"></script><script src="../app/cards2.js"></script><script src="../app/puzzles.js"></script><script src="../app/images.js"></script>
+<script>
+// Proves every puzzle has a forced win, plays the solver's line through the engine, and prints it. Also: no banned cards, and a picture for everything.
+const N = PUZZLES.length + (typeof PRACTICE === 'undefined' ? 0 : PRACTICE.length), out = window.OUT = []; let next = 0, pics = '';
+const show = () => {
+  const bad = out.filter(r => r && !r.ok).length, n = out.filter(Boolean).length, banned = Object.values(CARDS).concat(Object.values(FIELDS), Object.values(LEGENDS)).some(c => BANNED.includes(c.n));
+  document.body.textContent = `${pics}\n${banned ? 'BANNED CARD IN DATA. ' : 'No banned cards. '}${n < N ? n + ' of ' + N + ' checked, ' + bad + ' BAD so far' : bad ? bad + ' BAD' : 'ALL ' + N + ' SOLVABLE'}, slowest ${Math.max(0, ...out.filter(Boolean).map(r => r.ms))} ms\n\n` + out.filter(Boolean).map(r => r.text).join('\n');
+};
+for (let k = 0; k < Math.min(8, navigator.hardwareConcurrency || 2); k++) {
+  const w = new Worker('check-worker.js'), more = () => { if (next < N) w.postMessage(next++); else w.terminate(); };
+  w.onmessage = ({ data }) => { out[data.i] = data; show(); more(); }; more();
+}
+(async () => {
+  const use = [...Object.keys(CARDS).filter(k => !['mechtoken', 'sand', 'tentacle', 'clone', 'bomb'].includes(k)), ...Object.keys(LEGENDS), ...Object.keys(FIELDS), ...Object.values(CHAMPS), ...[...'fcmbho'].map(r => 'rune-' + r)], miss = [];
+  await Promise.all(use.map(async k => { const r = await fetch('../app/img/' + k + '.webp').catch(() => ({})); if (!r.ok || !IMAGES[k]) miss.push(k); }));
+  pics = miss.length ? 'NO PICTURE: ' + miss.join(' ') : 'All ' + new Set(use).size + ' pictures present.'; show();
+})();
+</script>

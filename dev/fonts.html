@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Lettering test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,500;0,800;1,800&family=Albert+Sans:ital,wght@0,800;1,800&family=Hanken+Grotesk:wght@800&family=Red+Hat+Display:wght@800&family=Mulish:wght@800&family=Geist:wght@500;600;700&family=Onest:wght@500;700&family=Instrument+Sans:wght@500;700&family=Marcellus&family=Cinzel:wght@600&family=Spectral+SC:wght@600&family=Cormorant+SC:wght@700&family=Bellefair&family=Alegreya+Sans+SC:wght@700&family=Alegreya+SC:wght@700&family=Forum&display=swap">
+<style>body{margin:0;background:#10203b;color:#f3efe4;display:grid;grid-template-columns:560px 1fr 1fr;gap:24px;padding:16px}img{width:560px}div{font-size:30px;line-height:1.15;margin-bottom:12px}small{display:block;font:13px sans-serif;color:#9bb}</style>
+<section><img src="../app/img/sacredprotector.webp" style="height:400px;object-fit:cover;object-position:0 100%"><img src="../app/img/notsofast.webp" style="height:330px;object-fit:cover;object-position:0 100%"></section>
+<section id="a"></section><section id="b"></section>
+<script>
+const put = (el, l) => { el.innerHTML = l.map(([f, w]) => `<div style="font-family:'${f}';font-weight:${w}"><small>${f} ${w}</small>Sacred Protector 678</div>`).join(''); };
+put(a, [['Figtree', 800], ['Albert Sans', 800], ['Hanken Grotesk', 800], ['Red Hat Display', 800], ['Mulish', 800], ['Geist', 600], ['Onest', 700], ['Instrument Sans', 700]]);
+put(b, [['Marcellus', 400], ['Cinzel', 600], ['Spectral SC', 600], ['Cormorant SC', 700], ['Bellefair', 400], ['Alegreya Sans SC', 700], ['Alegreya SC', 700], ['Forum', 400]]);
+</script>

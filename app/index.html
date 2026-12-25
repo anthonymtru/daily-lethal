@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily lethal</title>
+<meta name="claude:search" content="A daily puzzle game for the Riftbound trading card game. Each day shows one board with both hands face up; the player has five attempts to find the line that wins this turn. A sidebar shows the chain: the card that resolves next, with one button to resolve it, and the opponent can answer with hidden cards. Uses cards from every released main set, including gear, with none from the ban list. Hovering a card enlarges it. Has an archive, practice puzzles, streaks and shareable results.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>Daily lethal</h1><p id="which"></p></div>
+  <p id="goal"></p>
+  <nav>
+    <button id="bHow" type="button">How to play</button>
+    <button id="bArch" type="button">Past puzzles</button>
+    <button id="bStats" type="button">Stats</button>
+  </nav>
+</header>
+<main id="stage">
+  <section id="board" aria-label="Game board"></section>
+  <div id="rail">
+    <section id="turn" aria-live="polite" aria-label="Now"></section>
+    <section id="log"></section>
+    <section id="tries"></section>
+  </div>
+</main>
+<footer>Daily lethal was created under Riot Games' &ldquo;Legal Jibber Jabber&rdquo; policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project. Results are saved in this browser only.</footer>
+
+<dialog id="how">
+  <h2 tabindex="-1" autofocus>How to play</h2>
+  <p>It is your turn and you can win right now. Both hands are face up. Find the line that takes you to <b>8 points before the turn ends</b>.</p>
+  <h3>Your controls</h3>
+  <ul>
+    <li><b>Move:</b> pick one or more ready units, then a glowing battlefield or your base. Moving exhausts them.</li>
+    <li><b>Play a card:</b> pick it in your hand, then its glowing targets. Cards in your trash that can be played from there appear beside your hand.</li>
+    <li><b>Use your legend, gear or a battlefield:</b> pick it when it glows.</li>
+    <li><b>Use a unit&rsquo;s ability:</b> pick the unit, then <b>Use ability</b> in the sidebar.</li>
+    <li><b>Read a card:</b> hover over it. On a touch screen, press and hold. Pick a trash pile to look through it.</li>
+  </ul>
+  <p>A <span class="key"></span> red battlefield belongs to the opponent. It turns <span class="key g"></span> green once you control it.</p>
+  <p>Each card shows its printed Might. A counter such as <b>+3<i class="mt" role="img" aria-label="Might"></i></b> or <b>&minus;2<i class="mt" role="img" aria-label="Might"></i></b> appears when a unit&rsquo;s Might is different right now. Attached gear peeks out from behind its unit.</p>
+  <p>Pick a card and your runes show its price: those that would pay Energy turn sideways, and those that would pay Power slide back to the rune deck.</p>
+  <h3>The chain</h3>
+  <p>Spells, abilities and triggers go on the chain. The sidebar shows the card that resolves next, with an arrow to what it chose, and anything still waiting underneath it.</p>
+  <p>If you can answer, your cards that work glow: play one to put it on top. Otherwise press <b>Resolve</b>. When neither side can answer, or it&rsquo;s your own counter, the card resolves by itself after a moment. Point at it to hold it there.</p>
+  <p>If the unit it chose is gone by then, it does nothing. Units and gear don&rsquo;t use the chain.</p>
+  <h3>Hidden cards</h3>
+  <p>A dark card marked Hidden is facedown at that battlefield. Both players know it&rsquo;s there, and you can see what it is. It costs nothing, works at any time its owner could play a Reaction, and can only choose things at its own battlefield.</p>
+  <p><b>The opponent has them too,</b> on their half of the battlefield with a red label. Take the battlefield and the hidden card is trashed.</p>
+  <h3>What the opponent can do</h3>
+  <p>If their runes are all sideways, hidden cards are the only thing they can play. Abilities that cost no Energy still work, so check their base for gear such as Divining Shells: they can trade it in during a showdown to give a unit +2 Might. If some runes stand upright, they kept that much Energy and can also answer from their hand: Reactions, Ambush units and quick gear. A red outline marks each card they could answer with. They get their chance after you pass, and always pick whatever holds you off best.</p>
+  <p>Units and gear in their base count too. Some cards, such as Tideturner, trade places with a unit there in the middle of a fight.</p>
+  <h3>Your trash</h3>
+  <p>Pick your trash to see what&rsquo;s in it. Some cards play a unit or a spell straight from there, so a card you&rsquo;ve lost may still win the game.</p>
+  <h3>Showdowns</h3>
+  <p>Moving to a battlefield you don&rsquo;t control opens a showdown. Play Actions and Reactions, then finish it: damage is dealt and the battlefield is scored. Walking into an empty battlefield finishes by itself when neither side can do anything. The opponent also makes the forced choices, such as assigning damage.</p>
+  <h3>Scoring</h3>
+  <ul>
+    <li>Conquering a battlefield scores 1 point, once per battlefield each turn.</li>
+    <li>Battlefields you held at the start of the turn are already scored.</li>
+    <li><b>The final point is special.</b> A conquer only gives your eighth point if you have scored both battlefields this turn. Otherwise you draw a card. Points from card effects skip this rule.</li>
+    <li>To conquer, kill every defender and keep at least one attacker alive. If defenders remain, your attackers go back to base exhausted.</li>
+  </ul>
+  <h3>Attempts</h3>
+  <p>You have five. Ending the turn without winning uses one and marks each step of your line: a green square kept the win alive, a red one is where it slipped away. You can undo freely until a showdown concludes or the opponent acts.</p>
+  <p>Energy comes from exhausting runes and Power from recycling them. One rune can do both. The number by your runes is the Energy you have left. A rune you channel is a random one from what&rsquo;s left in your rune deck. Drawn cards stay unknown. No solution needs a lucky draw or rune.</p>
+  <form method="dialog"><button class="main">Play</button></form>
+</dialog>
+<dialog id="peek" aria-label="Card"><div id="peekBox"></div><button type="button">Close</button></dialog>
+<div id="zoom" aria-hidden="true"></div>
+<dialog id="arch"><h2>Past puzzles</h2><h3>Practice</h3><div id="pracList"></div><h3>Daily</h3><p>Older puzzles don’t change your streak.</p><div id="archList"></div><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="stats"><h2>Stats</h2><div id="statBox"></div><form method="dialog"><button>Close</button></form></dialog>
+<dialog id="end"><div id="endBox"></div><form method="dialog"><button>Look at the board</button></form></dialog>
+
+<script src="cards.js"></script>
+<script src="cards2.js"></script>
+<script src="engine.js"></script>
+<script src="fx.js"></script>
+<script src="fx2.js"></script>
+<script src="puzzles.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

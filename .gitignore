@@ -1,0 +1,9 @@
+# Style previews that led to the current look
+looks/
+
+# Settings for this computer only
+.claude/
+
+Thumbs.db
+desktop.ini
+.DS_Store
