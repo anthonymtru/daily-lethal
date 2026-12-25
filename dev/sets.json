@@ -1,0 +1,15 @@
+{
+  "checked": "2026-12-25",
+  "source": "https://playriftbound.com/en-us/",
+  "sets": [
+    { "name": "Origins", "code": "ogn", "released": "2025-10-31", "added": "2026-12-24" },
+    { "name": "Spiritforged", "code": "sfd", "released": "2026-02-13", "added": "2026-12-24" },
+    { "name": "Unleashed", "code": "unl", "released": "2026-05-08", "added": "2026-12-24" },
+    { "name": "Vendetta", "code": "ven", "released": "2026-07-31", "added": "2026-12-24" },
+    { "name": "Radiance", "code": "rad", "released": "2026-10-23", "added": "2026-12-24" },
+    { "name": "Legacy", "code": null, "released": "2027-01-29", "added": null },
+    { "name": "The Reckoning", "code": null, "released": "2027-04-30", "added": null },
+    { "name": "Set 8", "code": null, "released": null, "expected": "Q3 2027", "added": null },
+    { "name": "Set 9", "code": null, "released": null, "expected": "Q4 2027", "added": null }
+  ]
+}

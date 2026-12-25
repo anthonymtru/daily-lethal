@@ -7,15 +7,16 @@ const sig = c => CARDS[c].ch ? null : tags(c).find(t => NAMES.has(t)); // signat
 const inD = (c, L) => !CARDS[c].tok && [...CARDS[c].d].every(d => LEGENDS[L].d.includes(d)) && (!sig(c) || sig(c) === slug(LEGENDS[L].w));
 const POOL = Object.keys(CARDS).filter(c => !CARDS[c].tok && !E.fx(c).f.dead && !BANNED.includes(CARDS[c].n)), ALIVE = POOL.filter(c => !E.fx(c).f.nil);
 const LEGS = Object.keys(LEGENDS), BFS = Object.keys(FIELDS).filter(b => !E.fx('@' + b).f.dead && !BANNED.includes(FIELDS[b].n));
-const mixed = l => { const s = pick(SETS), n = l.filter(c => setOf(c) === s); return pick(n.length ? n : l); }; // every set gets the same chance
+const NEW = self.name.split('-')[0].split('.')[1] || '', legFrom = l => { const n = l.filter(k => LEGENDS[k].s === NEW); return pick(n.length && chance(.5) ? n : l); }; // a set to favour, such as ?any.rad
+const mixed = l => { const s = NEW && chance(.45) ? NEW : pick(SETS), n = l.filter(c => setOf(c) === s); return pick(n.length ? n : l); }; // every set gets the same chance
 const solve = (p, lim) => { try { const S = E.Solver(lim || 9000); const v = S.value(E.start(p)); return { v, S }; } catch (e) { if (e instanceof E.Limit) return { v: -1 }; throw e; } };
 
 // What to look for: 'trash' wants a win that needs a card from the trash, 'opp' wants an opponent who answers with a unit or gear
 // 'shells' is 'opp' with Divining Shells ready in the opponent's base
-const MODE = self.name.split('-')[0], BOTH = MODE === 'both', SH = MODE === 'shells' || BOTH, FOCUS = SH ? 'opp' : MODE, bare = p => ({ ...p, ohid: [], oe: 0, u: p.u.filter(x => x[0] !== 'diviningshells') }), REC = ALIVE.filter(c => E.fx(c).flow || E.fx(c).ftr || (CARDS[c].t !== 'g' && /from your trash/i.test(CARDS[c].x || '')));
+const MODE = self.name.split('-')[0].split('.')[0], BOTH = MODE === 'both', SH = MODE === 'shells' || BOTH, FOCUS = SH ? 'opp' : MODE, bare = p => ({ ...p, ohid: [], oe: 0, u: p.u.filter(x => x[0] !== 'diviningshells') }), REC = ALIVE.filter(c => E.fx(c).flow || E.fx(c).ftr || (CARDS[c].t !== 'g' && /from your trash/i.test(CARDS[c].x || '')));
 const ANS = POOL.filter(c => CARDS[c].t === 'u' ? (CARDS[c].k || {}).ambush || CARDS[c].sp === 'R' : CARDS[c].t === 'g' && (CARDS[c].qd || CARDS[c].sp === 'R'));
 function make() {
-  const star = FOCUS === 'trash' && chance(.5) ? pick(['fizztrickster', 'theharrowing']) : '', leg = pick(star ? LEGS.filter(l => inD(star, l)) : LEGS), oleg = pick(SH ? LEGS.filter(l => LEGENDS[l].d.includes('o') && (!BOTH || LEGENDS[l].d.includes('h'))) : LEGS); if (slug(LEGENDS[leg].w) === slug(LEGENDS[oleg].w)) return null;
+  const star = FOCUS === 'trash' && chance(.5) ? pick(['fizztrickster', 'theharrowing']) : '', leg = legFrom(star ? LEGS.filter(l => inD(star, l)) : LEGS), oleg = legFrom(SH ? LEGS.filter(l => LEGENDS[l].d.includes('o') && (!BOTH || LEGENDS[l].d.includes('h'))) : LEGS); if (slug(LEGENDS[leg].w) === slug(LEGENDS[oleg].w)) return null;
   const live = ALIVE.filter(c => inD(c, leg)), us = live.filter(c => CARDS[c].t === 'u'), sp = live.filter(c => CARDS[c].t === 's'), gs = live.filter(c => CARDS[c].t === 'g' && !CARDS[c].dep);
   const oall = POOL.filter(c => inD(c, oleg)), foes = oall.filter(c => CARDS[c].t === 'u'), small = foes.filter(c => CARDS[c].m < 5), hides = live.filter(c => CARDS[c].hide);
   const bf = []; while (bf.length < 2) { const b = pick(BFS); if (!bf.includes(b)) bf.push(b); }

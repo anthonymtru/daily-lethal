@@ -1,13 +1,13 @@
 <!doctype html><meta charset="utf-8"><title>Puzzle generator</title>
 <pre id="o">Searching...</pre>
-<script src="../app/cards.js"></script><script src="../app/cards2.js"></script><script src="../app/puzzles.js"></script>
+<script src="../app/cards.js"></script><script src="../app/cards2.js"></script><script src="../app/puzzles.js"></script><script src="line.js"></script>
 <script>
-// Leave this open for a minute, then read the best positions. Paste the JSON of any you like into app/puzzles.js.
-// ?opp, ?trash, ?shells or ?both (shells and Tideturner) picks what to look for (see gen-worker.js).
+// Leave this open for a minute, then read the best positions. toLine(R[0].p) writes one as a line for app/puzzles.js.
+// ?opp, ?trash, ?shells or ?both (shells and Tideturner) picks what to look for (see gen-worker.js), and ?any looks for hidden cards. Add a set to favour it, as in ?any.rad.
 const MODE = location.search.slice(1) || 'shells', KEEP = 'genKeep-' + MODE, old = k => JSON.parse(localStorage[k] || '[]');
 window.R = old(KEEP); window.errs = {}; window.W = [];
 // Good boards that never became puzzles
-window.SEED = [...old('genKeep'), ...old('genKeep2')].map(x => ({ ...x.p, u: x.p.u.filter(u => u[0] !== 'diviningshells') })).filter(p => (!/shells|both/.test(MODE) || LEGENDS[p.oleg].d.includes('o')) && (MODE !== 'both' || LEGENDS[p.oleg].d.includes('h')) && ![...PUZZLES, ...PRACTICE].some(q => q.leg === p.leg && q.bf.join() === p.bf.join()));
+window.SEED = [...old('genKeep'), ...old('genKeep2')].map(x => ({ ...x.p, u: x.p.u.filter(u => u[0] !== 'diviningshells') })).filter(p => (!/shells|both/.test(MODE) || LEGENDS[p.oleg].d.includes('o')) && (!/^both/.test(MODE) || LEGENDS[p.oleg].d.includes('h')) && ![...PUZZLES, ...PRACTICE].some(q => q.leg === p.leg && q.bf.join() === p.bf.join()));
 for (let i = 0; i < Math.min(14, navigator.hardwareConcurrency || 4); i++) {
   const w = new Worker('gen-worker.js', { name: MODE + '-' + i }); W.push(w); w.postMessage({ seeds: SEED });
   w.onmessage = ({ data }) => { if (data.stats) (window.ST = window.ST || {})[i] = data.stats; else if (data.err) errs[data.err] = (errs[data.err] || 0) + 1; else { R.push(data); localStorage[KEEP] = JSON.stringify(R); } };
